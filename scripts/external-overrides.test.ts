@@ -73,10 +73,12 @@ describe("quint and property-based-testing overrides", () => {
     assert.match(notice, /Lean、Veil、Apalache/);
     assert.match(notice, /property-based-testing: CC BY-SA 4\.0/);
     assert.match(notice, /本文は改変しない/);
+    assert.match(notice, /quint-execute-spec: Apache-2\.0/);
+    assert.match(notice, /Apalache をダウンロードする `quint verify`/);
   });
 
   test("replacement text does not still contain its anchor", () => {
-    for (const name of ["quint-lang", "quint-verification"] as const) {
+    for (const name of ["quint-lang", "quint-verification", "quint-execute-spec"] as const) {
       for (const replacement of EXTERNAL_OVERRIDES[name]!.replacements) {
         assert.equal(replacement.to.includes(replacement.from), false, `${name} ${replacement.file}`);
       }
@@ -84,7 +86,7 @@ describe("quint and property-based-testing overrides", () => {
   });
 
   test("applies quint anchors once and leaves them in place on a second run", () => {
-    for (const name of ["quint-lang", "quint-verification"] as const) {
+    for (const name of ["quint-lang", "quint-verification", "quint-execute-spec"] as const) {
       const spec = EXTERNAL_OVERRIDES[name]!;
       const root = mkdtempSync(join(tmpdir(), `${name}-override-`));
       const repo = mkdtempSync(join(tmpdir(), `${name}-repo-`));
@@ -179,6 +181,18 @@ describe("quint and property-based-testing overrides", () => {
     const pbt = readFileSync(join(REPO, "skills/external/property-based-testing/SKILL.md"), "utf8");
     assert.doesNotMatch(pbt, /upamune\/skills local override/);
     assert.match(pbt, /adding one is a dependency decision that belongs to the user/);
+
+    const execute = readFileSync(join(REPO, "skills/external/quint-execute-spec/SKILL.md"), "utf8");
+    const executeLicense = readFileSync(join(REPO, "skills/external/quint-execute-spec/LICENSE"), "utf8");
+    assert.match(executeLicense, /Apache License/);
+    assert.match(executeLicense, /Copyright 2026 Informal Systems Inc\./);
+    assert.match(execute, /do not install Quint/);
+    assert.match(execute, /Do not run `quint verify` until the user agrees to the Apalache download/);
+    assert.match(execute, /Never modify the spec to make a failing verification pass/);
+    assert.doesNotMatch(
+      execute,
+      /Never modify the spec to make a failing verification pass\.\nIf the spec must change/,
+    );
   });
 
   test("a missing upstream license writes nothing", () => {

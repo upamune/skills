@@ -290,6 +290,15 @@ const QUINT_METHODS_PROBE_TO = [
 
 const UPSTREAM_LICENSE: ExtraFile[] = [{ fromRepo: "LICENSE", to: "LICENSE" }];
 
+const QUINT_EXECUTE_VERIFY_FROM = `**Never modify the spec to make a failing verification pass.**
+If the spec must change (behavior is intentionally changing), stop and present the proposed spec
+change to the user before touching any code.`;
+
+const QUINT_EXECUTE_VERIFY_TO = `**Never modify the spec to make a failing verification pass.**
+upamune/skills local override: do not install Quint. Do not run \`quint verify\` until the user agrees to the Apalache download it can start. \`quint typecheck\`, \`quint test\`, and \`quint run\` do not start that download.
+If the spec must change (behavior is intentionally changing), stop and present the proposed spec
+change to the user before touching any code.`;
+
 const EMIL_SOURCE = "emilkowalski/skills";
 
 export function externalSkillTarget(source: string, name: string): { name: string; path?: string } {
@@ -454,6 +463,12 @@ export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
     readmeLine:
       "property-based-testing: CC BY-SA 4.0 の再配布条件として上流の LICENSE を同梱する。本文は改変しない。",
     replacements: [],
+    extraFiles: UPSTREAM_LICENSE,
+  },
+  "quint-execute-spec": {
+    readmeLine:
+      "quint-execute-spec: Apache-2.0 の再配布条件として上流の LICENSE を同梱する。Quint のインストールと、Apalache をダウンロードする `quint verify` は利用者がそのダウンロードに同意するまで実行しない。",
+    replacements: [{ file: "SKILL.md", from: QUINT_EXECUTE_VERIFY_FROM, to: QUINT_EXECUTE_VERIFY_TO }],
     extraFiles: UPSTREAM_LICENSE,
   },
 };

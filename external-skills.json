@@ -632,6 +632,13 @@
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "updatedAt": "2026-08-23T10:02:54.823Z"
     },
+    "quint-execute-spec": {
+      "source": "quint-co/quint-llm-kit",
+      "url": "https://github.com/quint-co/quint-llm-kit.git",
+      "path": "quint-llm-kit-plugin/skills/quint-execute-spec",
+      "commit": "cc75369f741af7d490936f82002c2d28e3b3d78d",
+      "updatedAt": "2026-12-13T07:36:33.945Z"
+    },
     "quint-lang": {
       "source": "quint-co/quint",
       "url": "https://github.com/quint-co/quint.git",
