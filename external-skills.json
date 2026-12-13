@@ -618,12 +618,47 @@
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-17T17:18:47.157Z"
     },
+    "property-based-testing": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/property-based-testing/skills/property-based-testing",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:14:21.860Z"
+    },
     "prototype": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/prototype",
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "updatedAt": "2026-08-23T10:02:54.823Z"
+    },
+    "quint-execute-spec": {
+      "source": "quint-co/quint-llm-kit",
+      "url": "https://github.com/quint-co/quint-llm-kit.git",
+      "path": "quint-llm-kit-plugin/skills/quint-execute-spec",
+      "commit": "cc75369f741af7d490936f82002c2d28e3b3d78d",
+      "updatedAt": "2026-12-13T07:36:33.945Z"
+    },
+    "quint-lang": {
+      "source": "quint-co/quint",
+      "url": "https://github.com/quint-co/quint.git",
+      "path": "skills/quint-lang",
+      "commit": "18a709556058137f54f94033e0580757aa9138a8",
+      "updatedAt": "2026-12-13T07:14:21.175Z"
+    },
+    "quint-modeling": {
+      "source": "quint-co/quint",
+      "url": "https://github.com/quint-co/quint.git",
+      "path": "skills/quint-modeling",
+      "commit": "18a709556058137f54f94033e0580757aa9138a8",
+      "updatedAt": "2026-12-13T07:14:21.180Z"
+    },
+    "quint-verification": {
+      "source": "quint-co/quint",
+      "url": "https://github.com/quint-co/quint.git",
+      "path": "skills/quint-verification",
+      "commit": "18a709556058137f54f94033e0580757aa9138a8",
+      "updatedAt": "2026-12-13T07:14:21.183Z"
     },
     "recall": {
       "source": "cursor/plugins",

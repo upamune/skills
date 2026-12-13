@@ -63,6 +63,151 @@ describe("Emil skills", () => {
   });
 });
 
+describe("quint and property-based-testing overrides", () => {
+  test("notices name the bundled license and the download gates", () => {
+    const notice = externalOverrideNoticeLines().join("\n");
+    assert.match(notice, /quint-lang: Apache-2\.0/);
+    assert.match(notice, /npm install/);
+    assert.match(notice, /quint-modeling: Apache-2\.0/);
+    assert.match(notice, /quint-verification: Apache-2\.0/);
+    assert.match(notice, /Lean、Veil、Apalache/);
+    assert.match(notice, /property-based-testing: CC BY-SA 4\.0/);
+    assert.match(notice, /本文は改変しない/);
+    assert.match(notice, /quint-execute-spec: Apache-2\.0/);
+    assert.match(notice, /Apalache をダウンロードする `quint verify`/);
+  });
+
+  test("replacement text does not still contain its anchor", () => {
+    for (const name of ["quint-lang", "quint-verification", "quint-execute-spec"] as const) {
+      for (const replacement of EXTERNAL_OVERRIDES[name]!.replacements) {
+        assert.equal(replacement.to.includes(replacement.from), false, `${name} ${replacement.file}`);
+      }
+    }
+  });
+
+  test("applies quint anchors once and leaves them in place on a second run", () => {
+    for (const name of ["quint-lang", "quint-verification", "quint-execute-spec"] as const) {
+      const spec = EXTERNAL_OVERRIDES[name]!;
+      const root = mkdtempSync(join(tmpdir(), `${name}-override-`));
+      const repo = mkdtempSync(join(tmpdir(), `${name}-repo-`));
+      try {
+        writeFileSync(join(repo, "LICENSE"), "Apache-2.0\n");
+        const upstream = groupedBodies(spec.replacements.map((replacement) => ({
+          file: replacement.file,
+          text: replacement.from,
+        })));
+        writeFixture(root, [...upstream].map(([file, body]) => ({ file, body })));
+        applyExternalOverrides(name, root, repo);
+        applyExternalOverrides(name, root, repo);
+        const expected = groupedBodies(spec.replacements.map((replacement) => ({
+          file: replacement.file,
+          text: replacement.to,
+        })));
+        for (const [file, body] of expected) {
+          assert.equal(readFileSync(join(root, file), "utf8"), body);
+        }
+        assert.equal(readFileSync(join(root, "LICENSE"), "utf8"), "Apache-2.0\n");
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+        rmSync(repo, { recursive: true, force: true });
+      }
+    }
+  });
+
+  test("a missed quint anchor writes nothing", () => {
+    const spec = EXTERNAL_OVERRIDES["quint-lang"]!;
+    const root = mkdtempSync(join(tmpdir(), "quint-override-miss-"));
+    const repo = mkdtempSync(join(tmpdir(), "quint-repo-miss-"));
+    try {
+      writeFileSync(join(repo, "LICENSE"), "Apache-2.0\n");
+      const [first, second] = spec.replacements;
+      const body = `${first!.from}\nupstream changed\n`;
+      writeFixture(root, [{ file: first!.file, body }]);
+      assert.equal(first!.file, second!.file);
+      assert.throws(() => applyExternalOverrides("quint-lang", root, repo), /アンカーが一致しません/);
+      assert.equal(readFileSync(join(root, first!.file), "utf8"), body);
+      assert.equal(existsSync(join(root, "LICENSE")), false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  test("copies the upstream license and keeps one already in the skill", () => {
+    const repo = mkdtempSync(join(tmpdir(), "license-override-"));
+    try {
+      writeFileSync(join(repo, "LICENSE"), "upstream license\n");
+      for (const name of ["quint-modeling", "property-based-testing"]) {
+        const dest = mkdtempSync(join(tmpdir(), `${name}-license-`));
+        try {
+          applyExternalOverrides(name, dest, repo);
+          applyExternalOverrides(name, dest, repo);
+          assert.equal(readFileSync(join(dest, "LICENSE"), "utf8"), "upstream license\n");
+          writeFileSync(join(dest, "LICENSE"), "skill license\n");
+          applyExternalOverrides(name, dest, repo);
+          assert.equal(readFileSync(join(dest, "LICENSE"), "utf8"), "skill license\n");
+        } finally {
+          rmSync(dest, { recursive: true, force: true });
+        }
+      }
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  test("vendored copies keep the license and the download gates", () => {
+    const quintLicense = readFileSync(join(REPO, "skills/external/quint-lang/LICENSE"), "utf8");
+    assert.match(quintLicense, /Apache License/);
+    assert.equal(readFileSync(join(REPO, "skills/external/quint-modeling/LICENSE"), "utf8"), quintLicense);
+    assert.equal(readFileSync(join(REPO, "skills/external/quint-verification/LICENSE"), "utf8"), quintLicense);
+    const pbtLicense = readFileSync(join(REPO, "skills/external/property-based-testing/LICENSE"), "utf8");
+    assert.match(pbtLicense, /Attribution-ShareAlike 4\.0 International/);
+
+    const cli = readFileSync(join(REPO, "skills/external/quint-lang/guidelines/cli.md"), "utf8");
+    assert.match(cli, /do not install packages and do not run a global npm install/);
+    assert.match(cli, /do not run `quint verify` until the user agrees to the Apalache download/);
+    assert.doesNotMatch(cli, /```bash\nnpm i @informalsystems\/quint -g\n```/);
+    assert.doesNotMatch(cli, /Quint automatically downloads and starts Apalache/);
+
+    const verification = readFileSync(join(REPO, "skills/external/quint-verification/SKILL.md"), "utf8");
+    const methods = readFileSync(join(REPO, "skills/external/quint-verification/references/methods.md"), "utf8");
+    assert.match(verification, /do not run `quint verify`, and do not install Quint, Lean, or Veil/);
+    assert.match(verification, /do not run a probe that calls `quint verify` until the user agrees/);
+    assert.doesNotMatch(verification, /For the Veil checks, `quint verify --backend veil` downloads Lean and Veil at its first run/);
+    assert.doesNotMatch(verification, /2\. \*\*Probe\.\*\* Run the probes/);
+    assert.match(methods, /do not run a probe that calls `quint verify` until the user agrees to the download of Lean, Veil, or Apalache/);
+    assert.doesNotMatch(methods, /## Probes\n\nA probe is a short run of a method/);
+
+    const pbt = readFileSync(join(REPO, "skills/external/property-based-testing/SKILL.md"), "utf8");
+    assert.doesNotMatch(pbt, /upamune\/skills local override/);
+    assert.match(pbt, /adding one is a dependency decision that belongs to the user/);
+
+    const execute = readFileSync(join(REPO, "skills/external/quint-execute-spec/SKILL.md"), "utf8");
+    const executeLicense = readFileSync(join(REPO, "skills/external/quint-execute-spec/LICENSE"), "utf8");
+    assert.match(executeLicense, /Apache License/);
+    assert.match(executeLicense, /Copyright 2026 Informal Systems Inc\./);
+    assert.match(execute, /do not install Quint/);
+    assert.match(execute, /Do not run `quint verify` until the user agrees to the Apalache download/);
+    assert.match(execute, /Never modify the spec to make a failing verification pass/);
+    assert.doesNotMatch(
+      execute,
+      /Never modify the spec to make a failing verification pass\.\nIf the spec must change/,
+    );
+  });
+
+  test("a missing upstream license writes nothing", () => {
+    const repo = mkdtempSync(join(tmpdir(), "license-missing-"));
+    const dest = mkdtempSync(join(tmpdir(), "pbt-license-"));
+    try {
+      assert.throws(() => applyExternalOverrides("property-based-testing", dest, repo), /同梱元がありません: LICENSE/);
+      assert.equal(existsSync(join(dest, "LICENSE")), false);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(dest, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("external overrides", () => {
   test("archify notice names the opt-in and the update endpoint", () => {
     const notice = externalOverrideNoticeLines().join("\n");
