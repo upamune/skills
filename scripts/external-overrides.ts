@@ -255,6 +255,85 @@ const CRITIQUE_SAVE_TO = `2. **Pass the structured metadata** through \`IMPECCAB
    \`\`\``;
 
 const EMIL_SOURCE = "emilkowalski/skills";
+export const TRAIL_OF_BITS_SOURCE = "trailofbits/skills";
+
+// 出所リポジトリ直下の LICENSE を、その出所の全スキルへ同梱する。
+const UPSTREAM_LICENSE_SOURCES = new Set([EMIL_SOURCE, TRAIL_OF_BITS_SOURCE]);
+
+const WRITING_LEAN_PROOFS_FROM = `Do not eyeball-check style — run the checkers. \`lake build\` is the floor,
+and it is *only* the floor: \`sorry\` is a warning, so a green build exits 0
+with sorries still present.`;
+
+const WRITING_LEAN_PROOFS_TO = `Do not eyeball-check style. Run checkers that are already installed. \`lake build\` is the floor,
+and it is *only* the floor: \`sorry\` is a warning, so a green build exits 0
+with sorries still present.
+upamune/skills local override: do not install elan, lake, or Mathlib, and do not run \`lake update\`. If \`lake\` is not on PATH, stop and say so.`;
+
+const SPEC_COMPLIANCE_FROM = `Run \`/spec-to-code-compliance:spec-compliance <path>\`. The slash command takes a path; to name the
+specification directly or widen the fan-out, ask for the run with those values — "run spec-compliance on
+./contracts against SPEC.md, checking 20 requirements" — and they reach the script as \`{path, spec, limit}\`.
+Typing the object literally after the slash command does not work; it arrives as a string and becomes the path.`;
+
+const SPEC_COMPLIANCE_TO = `upamune/skills local override: this copy does not include the spec-compliance slash command or plugins/spec-to-code-compliance/workflows/spec-compliance.js. Do not install the upstream plugin, clone the upstream repository, or fetch a script to obtain them. If that command is not already available in the session, stop and say the workflow is not in this vendored copy. Do not check the requirements inline as a substitute.`;
+
+const MUTATION_TESTING_FROM = `\`mewt --help\` and \`mewt <subcommand> --help\` are the source of truth for command-line behavior. Examples below reflect the mewt 4.x API; run \`--help\` when a flag looks unfamiliar or a command fails.`;
+
+const MUTATION_TESTING_TO = `\`mewt --help\` and \`mewt <subcommand> --help\` are the source of truth for command-line behavior. Examples below reflect the mewt 4.x API; when a flag looks unfamiliar, run \`--help\` on the installed binary.
+upamune/skills local override: if \`mewt\` or \`muton\` is not on PATH, stop and say so. Do not install either tool and do not fetch an installer.`;
+
+const DIFFERENTIAL_OUTPUT_FROM = `1. Current working directory (if project repo)
+2. User's Desktop
+3. \`~/.claude/skills/differential-review/output/\``;
+
+const DIFFERENTIAL_OUTPUT_TO = `1. Current working directory, when it is the project repository
+2. A directory the user names for this review
+3. The operating system temporary directory
+upamune/skills local override: do not write under ~/.claude, ~/.cursor, ~/.codex, ~/.agents, the user Desktop, or other global agent directories.`;
+
+const DIFFERENTIAL_FALLBACK_FROM = `If file write fails:
+1. Try Desktop location
+2. Try temp directory
+3. As last resort, output full report to chat
+4. Notify user to save manually`;
+
+const DIFFERENTIAL_FALLBACK_TO = `If file write fails:
+1. Try the operating system temporary directory
+2. As last resort, output the full report in the conversation
+3. Notify the user to save it manually
+upamune/skills local override: do not fall back to the user Desktop or a global agent directory.`;
+
+const SHARP_EDGES_FROM = `1. **Reproduce the misuse**: Write minimal code demonstrating the footgun
+2. **Verify exploitability**: Does the misuse create a real vulnerability?
+3. **Check documentation**: Is the danger documented? (Documentation doesn't excuse bad design, but affects severity)
+4. **Test mitigations**: Can the API be used safely with reasonable effort?`;
+
+const SHARP_EDGES_TO = `1. **Describe the misuse**: Show a minimal snippet of the footgun. upamune/skills local override: do not execute it.
+2. **Judge exploitability from the source**: Would the misuse create a real vulnerability if someone ran it?
+3. **Check the docs**: Is the danger documented? Documentation does not excuse the design, but it affects severity.
+4. **Describe mitigations**: Can the API be used safely with reasonable effort? Do not run destructive commands, network calls, or credential reads from the references.`;
+
+const SUPPLY_CHAIN_FROM = `2. Check \`gh auth status\`. Unauthenticated GitHub allows 60 requests/hour against 5,000,
+   and the collector makes several per dependency; expect repository criteria to come
+   back unassessable without it. Say so rather than fixing it silently.`;
+
+const SUPPLY_CHAIN_TO = `2. Check \`gh auth status\`. Unauthenticated GitHub allows 60 requests/hour against 5,000,
+   and the collector makes several per dependency; expect repository criteria to come
+   back unassessable without it. Say so rather than authenticating on your own.
+   upamune/skills local override: do not print, copy, or pass the gh token except by running this collector. Do not install uv, pip-audit, or any other tool. If uv is not on PATH, stop and say so.`;
+
+const AGENTIC_ACTIONS_FROM = `- Performing runtime prompt injection testing (this is static analysis guidance, not exploitation)`;
+
+const AGENTIC_ACTIONS_TO = `- Performing runtime prompt injection testing. upamune/skills local override: this is static analysis guidance. Do not execute example payloads from the vector references. Describe the pattern only. Do not run curl, shell expansion, or anything that reads or sends credentials.`;
+
+export const TRAIL_OF_BITS_SKILLS = [
+  "agentic-actions-auditor",
+  "differential-review",
+  "mutation-testing",
+  "sharp-edges",
+  "spec-to-code-compliance",
+  "supply-chain-risk-auditor",
+  "writing-lean-proofs",
+] as const;
 
 export function externalSkillTarget(source: string, name: string): { name: string; path?: string } {
   if (source === EMIL_SOURCE && (name === "prototype" || name === "emil-prototype")) {
@@ -390,10 +469,51 @@ export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
       },
     ],
   },
+  "writing-lean-proofs": {
+    readmeLine:
+      "writing-lean-proofs: elan、lake、Mathlib は導入せず、`lake update` も実行しない。`lake` が PATH に無ければ止める。",
+    replacements: [{ file: "SKILL.md", from: WRITING_LEAN_PROOFS_FROM, to: WRITING_LEAN_PROOFS_TO }],
+  },
+  "spec-to-code-compliance": {
+    readmeLine:
+      "spec-to-code-compliance: プラグインの slash command と workflows/spec-compliance.js はこのコピーに含まれない。未導入のコマンドを得るための導入やスクリプト取得はしない。",
+    replacements: [{ file: "SKILL.md", from: SPEC_COMPLIANCE_FROM, to: SPEC_COMPLIANCE_TO }],
+  },
+  "mutation-testing": {
+    readmeLine:
+      "mutation-testing: `mewt` と `muton` が PATH に無ければ止め、導入やインストーラの取得はしない。",
+    replacements: [{ file: "SKILL.md", from: MUTATION_TESTING_FROM, to: MUTATION_TESTING_TO }],
+  },
+  "differential-review": {
+    readmeLine:
+      "differential-review: レポートは作業ディレクトリ、利用者が指定したディレクトリ、OS の一時ディレクトリの順に書く。`~/.claude` などのグローバルな agent ディレクトリと Desktop には書かない。",
+    replacements: [
+      { file: "reporting.md", from: DIFFERENTIAL_OUTPUT_FROM, to: DIFFERENTIAL_OUTPUT_TO },
+      { file: "reporting.md", from: DIFFERENTIAL_FALLBACK_FROM, to: DIFFERENTIAL_FALLBACK_TO },
+    ],
+  },
+  "sharp-edges": {
+    readmeLine:
+      "sharp-edges: footgun はコード片として示し、参照例の破壊的コマンド、ネットワーク通信、資格情報の読み取りは実行しない。",
+    replacements: [{ file: "SKILL.md", from: SHARP_EDGES_FROM, to: SHARP_EDGES_TO }],
+  },
+  "supply-chain-risk-auditor": {
+    readmeLine:
+      "supply-chain-risk-auditor: gh のトークンはコレクタ以外へ渡さず、表示もしない。uv や pip-audit など不足ツールは導入しない。",
+    replacements: [{ file: "SKILL.md", from: SUPPLY_CHAIN_FROM, to: SUPPLY_CHAIN_TO }],
+  },
+  "agentic-actions-auditor": {
+    readmeLine:
+      "agentic-actions-auditor: 参照にある例示ペイロードは実行しない。curl、シェル展開、資格情報の読み取りや送信はしない。",
+    replacements: [{ file: "SKILL.md", from: AGENTIC_ACTIONS_FROM, to: AGENTIC_ACTIONS_TO }],
+  },
 };
 
 export function externalOverrideNoticeLines(): string[] {
-  const lines = Object.values(EXTERNAL_OVERRIDES).map((spec) => `- ${spec.readmeLine}`);
+  const lines = [
+    ...Object.values(EXTERNAL_OVERRIDES).map((spec) => `- ${spec.readmeLine}`),
+    "- trailofbits/skills の各スキルには CC BY-SA 4.0 の再配布条件として、上流リポジトリ直下の LICENSE を同梱する。スキル側に LICENSE があればそちらを残す。",
+  ];
   if (lines.length === 0) return [];
   return [
     "次のスキルはコピー直後にローカル override を再適用する。`skills/external/` 側を手で戻しても、次の add / sync で同じ差分が入る。アンカーが上流とずれたらコマンドは失敗し、直前のツリーは残る。",
@@ -420,8 +540,13 @@ function replaceOnce(source: string, from: string, to: string, file: string): st
 // extraFiles と同梱ファイルの照合は、書き込みの前に全部確認する。
 export function applyExternalOverrides(name: string, dest: string, repoDir?: string, source?: string): void {
   const spec = EXTERNAL_OVERRIDES[name];
-  const extraFiles = source === EMIL_SOURCE ? [{ fromRepo: "LICENSE", to: "LICENSE" }] : spec?.extraFiles;
-  if (!spec && !extraFiles) return;
+  const extraFiles = [
+    ...(source !== undefined && UPSTREAM_LICENSE_SOURCES.has(source)
+      ? [{ fromRepo: "LICENSE", to: "LICENSE" }]
+      : []),
+    ...(spec?.extraFiles ?? []),
+  ];
+  if (!spec && extraFiles.length === 0) return;
   const pending = new Map<string, { original: string; next: string }>();
   for (const replacement of spec?.replacements ?? []) {
     const file = join(dest, replacement.file);

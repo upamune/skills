@@ -6,7 +6,14 @@ import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { cloneRepo } from "./external";
-import { applyExternalOverrides, EXTERNAL_OVERRIDES, externalOverrideNoticeLines, externalSkillTarget } from "./external-overrides";
+import {
+  applyExternalOverrides,
+  EXTERNAL_OVERRIDES,
+  externalOverrideNoticeLines,
+  externalSkillTarget,
+  TRAIL_OF_BITS_SKILLS,
+  TRAIL_OF_BITS_SOURCE,
+} from "./external-overrides";
 import { REPO } from "./lib";
 
 const ARCHIFY_ROOT = join(REPO, "skills/external/archify");
@@ -59,6 +66,158 @@ describe("Emil skills", () => {
       }
     } finally {
       rmSync(repo, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("trail of bits skills", () => {
+  test("notices name the license and each local constraint", () => {
+    const notice = externalOverrideNoticeLines().join("\n");
+    assert.match(notice, /trailofbits\/skills/);
+    assert.match(notice, /CC BY-SA 4\.0/);
+    assert.match(notice, /LICENSE/);
+    for (const name of TRAIL_OF_BITS_SKILLS) {
+      assert.match(notice, new RegExp(name.replaceAll("-", "\\-")));
+    }
+    assert.match(notice, /lake update/);
+    assert.match(notice, /spec-compliance\.js/);
+    assert.match(notice, /mewt/);
+    assert.match(notice, /~\/\.claude/);
+    assert.match(notice, /Desktop/);
+    assert.match(notice, /破壊的コマンド/);
+    assert.match(notice, /gh のトークン/);
+    assert.match(notice, /例示ペイロード/);
+  });
+
+  test("replacement text does not still contain its anchor", () => {
+    for (const name of TRAIL_OF_BITS_SKILLS) {
+      for (const replacement of EXTERNAL_OVERRIDES[name]!.replacements) {
+        assert.equal(replacement.to.includes(replacement.from), false, `${name} ${replacement.file}`);
+      }
+    }
+  });
+
+  test("applies anchors once, bundles LICENSE, and leaves both in place on a second run", () => {
+    const repo = mkdtempSync(join(tmpdir(), "tob-license-"));
+    const root = mkdtempSync(join(tmpdir(), "tob-skills-"));
+    try {
+      writeFileSync(join(repo, "LICENSE"), "CC BY-SA 4.0\n");
+      for (const name of TRAIL_OF_BITS_SKILLS) {
+        const spec = EXTERNAL_OVERRIDES[name]!;
+        const skill = join(root, name);
+        const upstream = groupedBodies(spec.replacements.map((replacement) => ({
+          file: replacement.file,
+          text: replacement.from,
+        })));
+        writeFixture(skill, [...upstream].map(([file, body]) => ({ file, body })));
+        applyExternalOverrides(name, skill, repo, TRAIL_OF_BITS_SOURCE);
+        applyExternalOverrides(name, skill, repo, TRAIL_OF_BITS_SOURCE);
+        const expected = groupedBodies(spec.replacements.map((replacement) => ({
+          file: replacement.file,
+          text: replacement.to,
+        })));
+        for (const [file, body] of expected) {
+          assert.equal(readFileSync(join(skill, file), "utf8"), body);
+        }
+        assert.equal(readFileSync(join(skill, "LICENSE"), "utf8"), "CC BY-SA 4.0\n");
+      }
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test("a skill-local LICENSE is kept", () => {
+    const repo = mkdtempSync(join(tmpdir(), "tob-license-keep-"));
+    const skill = mkdtempSync(join(tmpdir(), "tob-skill-keep-"));
+    const spec = EXTERNAL_OVERRIDES["writing-lean-proofs"]!;
+    try {
+      writeFileSync(join(repo, "LICENSE"), "upstream\n");
+      writeFileSync(join(skill, "LICENSE"), "skill\n");
+      writeFileSync(join(skill, spec.replacements[0]!.file), spec.replacements[0]!.from);
+      applyExternalOverrides("writing-lean-proofs", skill, repo, TRAIL_OF_BITS_SOURCE);
+      assert.equal(readFileSync(join(skill, "LICENSE"), "utf8"), "skill\n");
+      assert.equal(readFileSync(join(skill, spec.replacements[0]!.file), "utf8"), spec.replacements[0]!.to);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(skill, { recursive: true, force: true });
+    }
+  });
+
+  test("a missing upstream LICENSE writes nothing", () => {
+    const repo = mkdtempSync(join(tmpdir(), "tob-license-miss-"));
+    const skill = mkdtempSync(join(tmpdir(), "tob-skill-miss-"));
+    const spec = EXTERNAL_OVERRIDES["differential-review"]!;
+    try {
+      writeFileSync(
+        join(skill, "reporting.md"),
+        spec.replacements.map((replacement) => replacement.from).join("\n"),
+      );
+      const before = readFileSync(join(skill, "reporting.md"));
+      assert.throws(
+        () => applyExternalOverrides("differential-review", skill, repo, TRAIL_OF_BITS_SOURCE),
+        /同梱元がありません: LICENSE/,
+      );
+      assert.deepEqual(readFileSync(join(skill, "reporting.md")), before);
+      assert.equal(existsSync(join(skill, "LICENSE")), false);
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(skill, { recursive: true, force: true });
+    }
+  });
+
+  test("vendored copies keep CC BY-SA 4.0 and the local constraints", () => {
+    const licenses = TRAIL_OF_BITS_SKILLS.map((name) =>
+      readFileSync(join(REPO, "skills/external", name, "LICENSE")),
+    );
+    for (const license of licenses) {
+      assert.match(license.toString("utf8"), /^Attribution-ShareAlike 4\.0 International\n/);
+      assert.deepEqual(license, licenses[0]);
+    }
+
+    const reporting = readFileSync(join(REPO, "skills/external/differential-review/reporting.md"), "utf8");
+    assert.doesNotMatch(reporting, /~\/\.claude\/skills\/differential-review\/output\//);
+    assert.doesNotMatch(reporting, /Try Desktop location/);
+    assert.match(reporting, /do not write under ~\/\.claude/);
+    assert.match(reporting, /do not fall back to the user Desktop/);
+
+    const lean = readFileSync(join(REPO, "skills/external/writing-lean-proofs/SKILL.md"), "utf8");
+    assert.match(lean, /do not install elan, lake, or Mathlib/);
+    assert.doesNotMatch(lean, /run the checkers\. `lake build`/);
+
+    const spec = readFileSync(join(REPO, "skills/external/spec-to-code-compliance/SKILL.md"), "utf8");
+    assert.match(spec, /does not include the spec-compliance slash command/);
+    assert.doesNotMatch(spec, /Run `\/spec-to-code-compliance:spec-compliance <path>`/);
+
+    const mutation = readFileSync(join(REPO, "skills/external/mutation-testing/SKILL.md"), "utf8");
+    assert.match(mutation, /Do not install either tool/);
+    assert.doesNotMatch(mutation, /or a command fails\./);
+
+    const sharp = readFileSync(join(REPO, "skills/external/sharp-edges/SKILL.md"), "utf8");
+    assert.match(sharp, /do not execute it/);
+    assert.doesNotMatch(sharp, /Reproduce the misuse/);
+
+    const supply = readFileSync(join(REPO, "skills/external/supply-chain-risk-auditor/SKILL.md"), "utf8");
+    assert.match(supply, /do not print, copy, or pass the gh token/);
+    assert.doesNotMatch(supply, /fixing it silently/);
+
+    const agentic = readFileSync(join(REPO, "skills/external/agentic-actions-auditor/SKILL.md"), "utf8");
+    assert.match(agentic, /Do not execute example payloads/);
+    assert.doesNotMatch(agentic, /not exploitation\)/);
+  });
+
+  test("an unknown skill from trailofbits still receives LICENSE", () => {
+    const repo = mkdtempSync(join(tmpdir(), "tob-unknown-"));
+    const skill = mkdtempSync(join(tmpdir(), "tob-unknown-skill-"));
+    try {
+      writeFileSync(join(repo, "LICENSE"), "CC BY-SA 4.0\n");
+      writeFileSync(join(skill, "SKILL.md"), "untouched\n");
+      applyExternalOverrides("not-a-listed-skill", skill, repo, TRAIL_OF_BITS_SOURCE);
+      assert.equal(readFileSync(join(skill, "SKILL.md"), "utf8"), "untouched\n");
+      assert.equal(readFileSync(join(skill, "LICENSE"), "utf8"), "CC BY-SA 4.0\n");
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+      rmSync(skill, { recursive: true, force: true });
     }
   });
 });
