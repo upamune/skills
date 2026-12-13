@@ -1,9 +1,10 @@
-# TypeScript (Bun + TanStack Start) の雛形
+# TypeScript (Void + TanStack Start) の雛形
 
-この reference は TypeScript Web アプリの標準構成を選んだ場合の雛形。指定済みの別構成には適用しない。**React + TanStack Start** の Web アプリとして立ち上げる。ランタイム・パッケージマネージャは Bun、アプリケーション基盤は **Effect**、UI は **Tailwind CSS v4 + shadcn/ui**。Node / npm / ESLint / Prettier は入れない。
+この reference は TypeScript Web アプリの標準構成を選んだ場合の雛形。指定済みの別構成には適用しない。**Void + React + TanStack Start** の Web アプリとして立ち上げる。パッケージ管理は Bun、Void CLI と Vite の実行には Node.js を使う。アプリケーション基盤は **Effect**、UI は **Tailwind CSS v4 + shadcn/ui**。npm / ESLint / Prettier は入れない。
 
 | 役割 | 採用 | 備考 |
 | --- | --- | --- |
+| 実行環境・リソース | [Void の TanStack Start 統合](https://void.cloud/integrations/frameworks/tanstack-start) | Void 同梱の Cloudflare アダプターを使う |
 | フレームワーク | TanStack Start（React 19、Vite 8、SSR + server functions） | `@tanstack/react-start` |
 | ルーティング | TanStack Router（file-based、`src/routes/`） | Start に同梱 |
 | サーバ状態 | TanStack Query + `@tanstack/react-router-ssr-query` | SSR で dehydrate/hydrate |
@@ -14,10 +15,11 @@
 | 品質 | Ultracite（Oxlint + Oxfmt、react / tanstack / vitest preset）+ @shadcn/lint（デザインシステム）+ knip + fallow + cccc + tsc + Effect TSGO | knip は未使用 export / 依存。fallow は循環・重複・CSS drift と PR の `fallow audit` ゲート。複雑度の gate は cccc で行う。併用し、置換しない |
 | テスト | Vitest + Testing Library + jsdom | TanStack Router 公式の推奨構成 |
 | Devtools | `@tanstack/react-devtools`（Router / Query panel） | 本番 HTML には出ない |
-| 本番サーバ | TanStack 公式 `start-bun` example の `server.ts` を Bun で実行 | nitro 不要 |
+| ビルド結果の確認 | `vite preview` | ローカルで Worker の応答を確認する |
 
 ## ライブラリ選定の原則
 
+- サーバー側の DB・KV・オブジェクトストレージは必要になった時点で Void の機能を使う。ルーティングと SSR は TanStack Start に任せる。
 - **React / TanStack を第一候補にする**。同じ用途のライブラリが TanStack にあるなら他を入れない
 - **TanStack に無い領域だけ探す**。まず [tanstack.com/libraries](https://tanstack.com/libraries) と TanStack CLI の add-on（`bunx @tanstack/cli create --list-add-ons`）を見て無いことを確認してから、React エコシステムで最も標準的なものを選び、選定理由を README か CLAUDE.md に一行書く
 - UI コンポーネントは shadcn/ui。別の UI ライブラリを重ねない
@@ -42,15 +44,16 @@ Form / Table / Virtual / Store / Pacer / DB は必要になった時点で `bun 
 
 ## 作り方の方針
 
-公式 CLI（`bunx @tanstack/cli create`）は使わず、[Build from Scratch](https://tanstack.com/start/latest/docs/framework/react/build-from-scratch) の手順で手書きする。CLI は依存を `latest` で書き、npm の lockfile や `.cursorrules`、zod、radix を持ち込むため、このスキルの規約（pin、Bun のみ、Effect Schema、Base UI）と噛み合わない。ファイル数は少ないので手書きの方が確実。
+公式 CLI（`bunx @tanstack/cli create`）は使わず、[Build from Scratch](https://tanstack.com/start/latest/docs/framework/react/build-from-scratch) の手順で手書きする。CLI は依存を `latest` で書き、npm の lockfile や `.cursorrules`、zod、radix を持ち込むため、このスキルの規約（pin、Bun の lockfile、Effect Schema、Base UI）と噛み合わない。ファイル数は少ないので手書きの方が確実。
 
 ## mise.toml
 
-バージョンは書く前に `mise ls-remote bun` 等で確認し、マイナーまで固定する（`latest` 禁止）。Node は入れない。Vite / Vitest / tsc はすべて Bun で動く。
+バージョンは書く前に `mise ls-remote bun` 等で確認し、マイナーまで固定する（`latest` 禁止）。`bun pm view void engines` で Node.js の対応範囲を確認する。ローカルと CI で同じ Node.js を PATH に置き、Void CLI を `bunx --bun` で実行しない。
 
 ```toml
 [tools]
 bun = "1.4"
+node = "24.22"
 "github:moznion/cccc" = "1.8.5"
 "npm:backlog" = "1.4"
 
@@ -99,7 +102,8 @@ depends = ["format:check", "lint", "typecheck", "test", "build"]
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "start": "bun run server.ts",
+    "preview": "vite preview",
+    "postinstall": "void prepare",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint --type-aware",
@@ -114,7 +118,7 @@ depends = ["format:check", "lint", "typecheck", "test", "build"]
 }
 ```
 
-依存は次の順で入れる。`bun add` は caret で書き、実際の版は `bun.lock` が固定する。`bun.lock` をコミットし、`package-lock.json` が紛れ込んでいたら消す。Node は入れないので、peer の確認は `bun add` の前に `bun pm view` で行う。
+初回は上の `postinstall` を省き、依存を次の順で入れる。`bun add` は caret で書き、実際の版は `bun.lock` が固定する。`bun.lock` をコミットし、`package-lock.json` が紛れ込んでいたら消す。peer の確認は `bun add` の前に `bun pm view` で行う。
 
 ```bash
 bun pm view @mantine/hooks peerDependencies
@@ -134,7 +138,7 @@ bun add react react-dom @mantine/hooks effect \
   @tanstack/react-start @tanstack/react-router \
   @tanstack/react-query @tanstack/react-router-ssr-query \
   @tanstack/react-devtools @tanstack/react-router-devtools @tanstack/react-query-devtools
-bun add -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/bun \
+bun add -D void vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node \
   tailwindcss @tailwindcss/vite \
   vitest @testing-library/react @testing-library/jest-dom jsdom \
   knip fallow @effect/tsgo
@@ -147,9 +151,17 @@ bun pm view fallow version
 bun add -D fallow@<確認した版>
 ```
 
-Devtools 3 つは `__root.tsx` から import するので `dependencies` に置く（本番ビルドには含まれない）。`@types/node` ではなく `@types/bun` を使う。
+Devtools 3 つは `__root.tsx` から import するので `dependencies` に置く（本番ビルドには含まれない）。
 
 `@mantine/hooks` は骨組みではまだ import しない。knip の `ignoreDependencies` は fallow に効かないので、fallow の `ignoreDependencies` にも同じ名前を入れる。フックを import し始めたら両方から外す。React Native、および native を含む Expo には入れない。
+
+### Void の準備
+
+`void` を入れてから `postinstall` を追加し、初回は `bunx void prepare` を実行する。以後は clone 直後や CI の `bun install --frozen-lockfile` で `.void/tsconfig.json` を生成する。install scripts を無効にしている環境では依存導入後に明示的に実行する。
+
+初回の `bun run build` で `src/routeTree.gen.ts` を生成し、`void.config.ts` が生成されたら内容を確認する。どちらもコミット対象にし、その後に format と CI を通す。
+
+この構成では `void init` で別のスターターを生成しない。設定変更時は導入した版の `node_modules/void/docs/integrations/frameworks/tanstack-start.md` を参照する。ローカル初期化にアカウント接続・リソースの作成・デプロイは含めない。
 
 ## 設定ファイル
 
@@ -160,13 +172,14 @@ TypeScript 7 には `baseUrl` が無い（書くと TS5102 で落ちる）。`pa
 ```json
 {
   "$schema": "./node_modules/@effect/tsgo/schema.json",
+  "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["vite/client", "bun"],
+    "types": ["vite/client", "node"],
     "paths": { "@/*": ["./src/*"] },
     "strict": true,
     "noEmit": true,
@@ -174,7 +187,7 @@ TypeScript 7 には `baseUrl` が無い（書くと TS5102 で落ちる）。`pa
     "verbatimModuleSyntax": false,
     "plugins": [{ "name": "@effect/language-service" }]
   },
-  "include": ["src", "vite.config.ts", "vitest.config.ts", "server.ts"]
+  "include": ["src", "vite.config.ts", "vitest.config.ts", "void.config.ts"]
 }
 ```
 
@@ -182,16 +195,17 @@ TypeScript 7 には `baseUrl` が無い（書くと TS5102 で落ちる）。`pa
 
 ### vite.config.ts
 
-`tanstackStart()` は `viteReact()` より前に置く（公式の制約）。`@/*` の解決は Vite 8 の `resolve.tsconfigPaths` で済むので `vite-tsconfig-paths` は入れない。
+`voidPlugin()` を `tanstackStart()` の直前に置き、続けて `viteReact()` を置く。`@/*` の解決は Vite 8 の `resolve.tsconfigPaths` で済むので `vite-tsconfig-paths` は入れない。
 
 ```ts
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { voidPlugin } from "void";
 
 export default defineConfig({
-  plugins: [tailwindcss(), tanstackStart(), viteReact()],
+  plugins: [tailwindcss(), voidPlugin(), tanstackStart(), viteReact()],
   resolve: { tsconfigPaths: true },
   server: { port: 3000 },
 });
@@ -255,7 +269,7 @@ bunx ultracite@<確認した版> init \
   --frameworks react tanstack vitest
 ```
 
-`--quiet` は agent files、editor settings、hooks、git integrations を作らず、lint / format の core config だけを非対話で生成する（このスキルが作る `CLAUDE.md` / `AGENTS.md` と競合させない）。
+`--quiet` は agent files、editor settings、hooks、git integrations を作らず、lint / format の core config だけを非対話で生成する（このスキルが作る `CLAUDE.md` / `AGENTS.md` と競合させない）。Git hooks を使うときは [setup.md](setup.md) に従い hk で管理する。
 
 続けて `@shadcn/lint` を pin して入れる。[shadcn/lint](https://github.com/shadcn-ui/lint) は Tailwind デザインシステムのルールを agent が検証できるようにする Oxlint JS plugin（ESLint は入れない）:
 
@@ -284,8 +298,7 @@ export default defineConfig({
     // shadcn/ui が生成するコンポーネント。CLI で上書き更新するので lint 対象にしない。
     // @shadcn/lint もここには当たらない。ルールはコンポーネントを消費するアプリコードを見る
     "src/components/ui/**",
-    // TanStack の start-bun example からコピーした本番サーバ
-    "server.ts",
+    ".void/**",
   ],
   rules: {
     "shadcn/no-restyle": ["error", { allow: ["layout"] }],
@@ -360,7 +373,7 @@ overrides: [
     "**/*.gen.ts",
     "src/routeTree.gen.ts",
     "src/components/ui/**",
-    "server.ts"
+    ".void/**"
   ],
   "ignoreDependencies": ["@mantine/hooks"]
 }
@@ -369,7 +382,7 @@ overrides: [
 - 組み込み plugin が TanStack Router / Start と Vitest の entry を検出する。初回の誤検知は生成ファイルがほとんどなので `ignorePatterns` で外す
 - `ignoreDependencies` は未使用依存の検出から外す。knip の同名キーは fallow に効かない。骨組みで未使用の `@mantine/hooks` をここに置かないと、`fallow audit` が新しい未使用依存として exit 1 になる。フックを import し始めたら外す。パッケージを入れなかったときはこの配列に書かない
 - `src/components/ui/**` は shadcn CLI 所有（knip の entry、oxlint の ignore と同じ理由）
-- `server.ts` は TanStack の start-bun example からコピーした本番サーバ
+- `.void/` は Void が生成する型とローカル状態の置き場
 - Fallow Runtime（有料）は入れない。`fallow license activate`、coverage の upload、runtime intelligence は使わない
 - `--type-aware` は初期化の既定にしない（構文解析のまま。型付き検査は tsc と oxlint `--type-aware` が担う）。後から opt-in してよい
 - `fallow agent install` と `fallow init --agents` は実行しない。このスキルが作る `CLAUDE.md` / `AGENTS.md` と競合する
@@ -385,7 +398,7 @@ exclude = [
   "**/*.gen.ts",
   "src/routeTree.gen.ts",
   "src/components/ui/**",
-  "server.ts",
+  ".void/**",
 ]
 cache = false
 ```
@@ -410,7 +423,7 @@ insert_final_newline = true
 
 ### .gitignore
 
-[gitignore.txt](gitignore.txt) をそのままコピーする。TanStack Start 用に `.tanstack/`、`.output/`、`.nitro/`、`dist/`、fallow 用に `.fallow/` が入っている。`src/routeTree.gen.ts` はコミットする（公式 example と同じ。Ultracite と fallow は無視、tsc は見る）。
+[gitignore.txt](gitignore.txt) をそのままコピーする。Void 用に `.void/`、TanStack Start 用に `.tanstack/`、`.output/`、`.nitro/`、`dist/`、fallow 用に `.fallow/` が入っている。`src/routeTree.gen.ts` はコミットする（公式 example と同じ。Ultracite と fallow は無視、tsc は見る）。
 
 ## 最小ソース
 
@@ -426,10 +439,9 @@ src/lib/utils.ts            # shadcn init が生成
 src/components/ui/button.tsx  # shadcn add button が生成
 src/styles/app.css
 src/test/setup.ts
-server.ts
 ```
 
-`src/routeTree.gen.ts` は最初の `bun run dev` か `bun run build` で生成される。テストは `src/routes/` の下に置かない（Router が「Route を export していない」と警告する。置くなら `-` 始まりのファイル名）。
+テストは `src/routes/` の下に置かない（Router が「Route を export していない」と警告する。置くなら `-` 始まりのファイル名）。
 
 ### src/router.tsx
 
@@ -548,12 +560,12 @@ export const Greeting = ({ message }: { message: string }) => (
 
 ```tsx
 import { render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { Greeting } from "./greeting";
 
 describe(Greeting, () => {
-  test("renders the message and a button", () => {
+  it("renders the message and a button", () => {
     render(<Greeting message="Hello" />);
     expect(screen.getByRole("heading")).toHaveTextContent("Hello");
     expect(screen.getByRole("button")).toHaveTextContent("Click me");
@@ -571,26 +583,16 @@ export const greet = (name: string) => Effect.succeed(`Hello, ${name}!`);
 
 ```ts
 import { Effect } from "effect";
-import { describe, expect, test } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { greet } from "./greet";
 
 describe(greet, () => {
-  test("greets by name", () => {
+  it("greets by name", () => {
     expect(Effect.runSync(greet("Effect"))).toBe("Hello, Effect!");
   });
 });
 ```
-
-### server.ts（本番サーバ）
-
-TanStack 公式 example のものをそのままコピーする（nitro を使わない Bun 向けの参照実装）:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/TanStack/router/main/examples/react/start-bun/server.ts -o server.ts
-```
-
-`vite build` が `dist/client`（静的アセット）と `dist/server/server.js`（fetch handler）を出し、`server.ts` が `Bun.serve()` でそれを配信する。`PORT`（既定 3000）などの環境変数はファイル先頭のコメントに書いてある。React 19 が前提。
 
 ## Effect の規約
 
@@ -602,7 +604,7 @@ curl -fsSL https://raw.githubusercontent.com/TanStack/router/main/examples/react
 
 ## CI
 
-`references/github-actions.md` の雛形の TypeScript 版（`format` / `lint` / `typecheck` / `test` / `build` + `actions-lock`）を使う。`jdx/mise-action` が `bun` と `cccc` を入れるので `oven-sh/setup-bun` は不要。各ジョブの `mise run ...` の前に `bun install --frozen-lockfile` を挟む（lint の knip / fallow も `node_modules` のバイナリを使う）。
+`references/github-actions.md` の雛形の TypeScript 版（`format` / `lint` / `typecheck` / `test` / `build` + `actions-lock`）を使う。`jdx/mise-action` が `bun`、`node`、`cccc` を入れるので `oven-sh/setup-bun` は不要。各ジョブの `mise run ...` の前に `bun install --frozen-lockfile` を挟む（lint の knip / fallow も `node_modules` のバイナリを使う）。
 
 TypeScript の lint ジョブだけ `actions/checkout` に `fetch-depth: 0` を付ける。`fallow audit` が PR の base と差分を取るため（shallow clone だと `git merge-base` が取れない）。Go では付けない。
 
@@ -625,8 +627,8 @@ base 未指定時の公式既定は、上流または `origin/main` との `git 
 
 ## 確認
 
-1. 依存導入後の `mise run ci` で lint / format・型・テスト・build を確認する。`mise run lint` に oxlint、knip、`fallow audit`、`cccc .` が含まれるので、required check 名は `lint` のままで足りる。失敗を直したら影響する検査だけ再実行する
-2. 上で作った本番ビルドを `PORT=3999 bun run start` で起動し、`curl -s http://localhost:3999/` の HTML に見出しの文言と `<link rel="stylesheet">` が含まれ、`devtools` の文字列が含まれないことを確認してから止める
+1. 初回ビルド後の `mise run ci` で lint / format・型・テスト・build を確認する。`mise run lint` に oxlint、knip、`fallow audit`、`cccc .` が含まれるので、required check 名は `lint` のままで足りる。失敗を直したら影響する検査だけ再実行する
+2. 上で作った本番ビルドを `bun run preview --host 127.0.0.1 --port 3999 --strictPort` で起動し、`curl -fsS http://127.0.0.1:3999/` の HTML に見出しの文言と `<link rel="stylesheet">` が含まれ、`devtools` の文字列が含まれないことを確認してから止める
 3. `mise run dev` でも同じページが出る
 
 `bun run fix --codex` はコードを変更するため、通常の初期化や CI では実行しない。

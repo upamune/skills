@@ -42,6 +42,12 @@ dist/
 # TypeScript の incremental ビルドキャッシュ
 *.tsbuildinfo
 
+# Void / Cloudflare の生成物とローカル状態。void.config.ts はコミットする
+.void/
+.void-wrangler.jsonc
+.wrangler/
+.cloudflare/output/
+
 # TanStack Start / Vite / nitro のキャッシュと出力。routeTree.gen.ts はコミットする
 .tanstack/
 .output/

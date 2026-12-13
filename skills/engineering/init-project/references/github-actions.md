@@ -116,7 +116,7 @@ composite action だけのときは `run` を `pinact --config .pinact-action.ya
 | jdx/mise-action | v4 | v4.2.5 | `mise.toml` を読んでツール一式を入れる。**これを使えば setup-go / setup-bun は不要** |
 | actions/setup-go | v7 | v7.0.0 | `go-version-file: go.mod` |
 | oven-sh/setup-bun | v2 | v2.2.0 | `bun-version-file: .bun-version` |
-| actions/setup-node | v7 | v7.0.0 | Node が直接要るときだけ |
+| actions/setup-node | v7 | v7.0.0 | mise で Node.js を管理していない場合だけ |
 | golangci/golangci-lint-action | v9 | v9.3.0 | golangci-lint を使う場合。setup-go が前提 |
 | actions/cache | v6 | v6.1.0 | 追加キャッシュが要るときだけ |
 
@@ -126,7 +126,7 @@ composite action だけのときは `run` を `pinact --config .pinact-action.ya
 
 ## ツールの入れ方は mise 経由に統一する
 
-`jdx/mise-action` が `mise.toml` をそのまま読むので、ローカルと CI で同じバージョンが動く。言語ランタイムも `mise.toml` で pin しているなら setup-go / setup-bun は使わない。
+`jdx/mise-action` が `mise.toml` をそのまま読むので、ローカルと CI で同じバージョンが動く。言語ランタイムも `mise.toml` で pin しているなら setup-go / setup-bun / setup-node は使わない。TypeScript では各ジョブで Bun と Void 対応の Node.js を用意し、`bun install --frozen-lockfile` の postinstall で `void prepare` を実行する。
 
 ```yaml
 name: CI
@@ -206,6 +206,15 @@ TypeScript の lint ジョブは次の形にする。`mise run lint` が oxlint�
 ```
 
 Go の lint には fallow も `fetch-depth: 0` も不要。main への push でも TypeScript は同じ `mise run lint` を回す（`fallow audit` の base 自動検出は TypeScript reference を参照）。
+
+## 署名付きリリースを作る場合
+
+Go / TypeScript ともに [jdx/packslip](https://github.com/jdx/packslip) で配布物のマニフェストに署名する。通常の CI や Void のデプロイには追加しない。
+
+- タグ起動の release ジョブで配布物をビルドし、GitHub Release にアップロードしてから [packslip の公開手順](https://packslip.dev/docs/publishing/) に従って署名する。複数の環境でビルドした場合は、公開した配布物を署名ジョブに集める。
+- `uses: jdx/packslip@v1.12.0` のように確認した完全なタグを使い、`actions.lock` に固定する。`with.artifacts` に配布物の glob、`with.bin` にアーカイブ内の実行ファイル名を指定する。署名とアップロードを行うジョブに `contents: write` と `id-token: write` を付け、既定の artifact attestation も作る場合は `attestations: write` を加える。
+- 設定の検証には [一時鍵を使うローカル手順](https://packslip.dev/docs/getting-started/)（`packslip create --key … --no-log`）を使う。Actions の `upload: false` でも署名が公開ログに残る。
+- 公開まで依頼された場合は Release に添付された `packslip.sigstore.json` と配布物を取得し、[検証手順](https://packslip.dev/docs/verifying/) に沿って`packslip verify packslip.sigstore.json --source-repository https://github.com/<owner>/<repo> --artifact <配布物>` を通す。
 
 ## 書いたあとの確認
 
