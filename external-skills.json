@@ -1,6 +1,13 @@
 {
   "version": 1,
   "skills": {
+    "agentic-actions-auditor": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.342Z"
+    },
     "animate": {
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
@@ -175,6 +182,13 @@
       "path": "skills/engineering/diagnosing-bugs",
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "updatedAt": "2026-08-23T10:02:54.805Z"
+    },
+    "differential-review": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/differential-review/skills/differential-review",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.308Z"
     },
     "domain-modeling": {
       "source": "mattpocock/skills",
@@ -407,6 +421,13 @@
       "path": "skills/mobile-native",
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "updatedAt": "2026-12-13T06:49:11.680Z"
+    },
+    "mutation-testing": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/mutation-testing/skills/mutation-testing",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.298Z"
     },
     "new-branch-and-pr": {
       "source": "cursor/plugins",
@@ -709,6 +730,13 @@
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-20T17:21:11.111Z"
     },
+    "sharp-edges": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/sharp-edges/skills/sharp-edges",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.319Z"
+    },
     "sharpen": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
@@ -738,6 +766,13 @@
       "commit": "1a9819ebf3fee811150fc76cbe177ea4e5f747ff",
       "updatedAt": "2026-08-30T07:20:21.471Z"
     },
+    "spec-to-code-compliance": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.283Z"
+    },
     "stageshow": {
       "source": "benjitaylor/skills",
       "url": "https://github.com/benjitaylor/skills.git",
@@ -751,6 +786,13 @@
       "path": "pstack/skills/statechart",
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-29T17:22:44.372Z"
+    },
+    "supply-chain-risk-auditor": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.329Z"
     },
     "swarm": {
       "source": "cursor/plugins",
@@ -842,6 +884,13 @@
       "path": "skills/productivity/writing-for-agents",
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "updatedAt": "2026-08-23T10:02:54.863Z"
+    },
+    "writing-lean-proofs": {
+      "source": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills.git",
+      "path": "plugins/writing-lean-proofs/skills/writing-lean-proofs",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "updatedAt": "2026-12-13T07:42:15.269Z"
     },
     "yomiyasu": {
       "source": "nanaism/yomiyasu",
