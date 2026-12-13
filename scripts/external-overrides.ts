@@ -254,6 +254,42 @@ const CRITIQUE_SAVE_TO = `2. **Pass the structured metadata** through \`IMPECCAB
      "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file>
    \`\`\``;
 
+const QUINT_INSTALL_FROM = ["## Installation", "", "```bash", "npm i @informalsystems/quint -g", "```"].join("\n");
+
+const QUINT_INSTALL_TO = [
+  "## Installation",
+  "",
+  "upamune/skills local override: do not install packages and do not run a global npm install. If `quint` is not on PATH, stop and show the user this command, then wait:",
+  "",
+  "`npm i @informalsystems/quint -g`",
+].join("\n");
+
+const QUINT_APALACHE_FROM = "Quint automatically downloads and starts Apalache. To use a running Apalache server:";
+
+const QUINT_APALACHE_TO =
+  "upamune/skills local override: do not run `quint verify` until the user agrees to the Apalache download it can start. To use a running Apalache server:";
+
+const QUINT_VEIL_FROM = "For the Veil checks, `quint verify --backend veil` downloads Lean and Veil at its first run.";
+
+const QUINT_VEIL_TO =
+  "upamune/skills local override: do not run `quint verify`, and do not install Quint, Lean, or Veil, until the user agrees to that download. `--backend veil` downloads Lean and Veil on its first run, and the default backend can download Apalache.";
+
+const QUINT_PROBE_FROM =
+  "2. **Probe.** Run the probes of [methods.md](references/methods.md#probes) one at a time, since a";
+
+const QUINT_PROBE_TO =
+  "2. **Probe.** upamune/skills local override: do not run a probe that calls `quint verify` until the user agrees to its download. After that agreement, run the probes of [methods.md](references/methods.md#probes) one at a time, since a";
+
+const QUINT_METHODS_PROBE_FROM = ["## Probes", "", "A probe is a short run of a method, which tells whether the method can verify the spec at all."].join("\n");
+
+const QUINT_METHODS_PROBE_TO = [
+  "## Probes",
+  "",
+  "upamune/skills local override: do not run a probe that calls `quint verify` until the user agrees to the download of Lean, Veil, or Apalache. A probe is a short run of a method, which tells whether the method can verify the spec at all.",
+].join("\n");
+
+const UPSTREAM_LICENSE: ExtraFile[] = [{ fromRepo: "LICENSE", to: "LICENSE" }];
+
 const EMIL_SOURCE = "emilkowalski/skills";
 
 export function externalSkillTarget(source: string, name: string): { name: string; path?: string } {
@@ -389,6 +425,36 @@ export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
         to: ARCHIFY_UPDATE_AWARENESS_TO,
       },
     ],
+  },
+  "quint-lang": {
+    readmeLine:
+      "quint-lang: Apache-2.0 の再配布条件として上流の LICENSE を同梱する。グローバルな npm install は実行せず、Apalache をダウンロードする `quint verify` は利用者がそのダウンロードに同意するまで実行しない。",
+    replacements: [
+      { file: "guidelines/cli.md", from: QUINT_INSTALL_FROM, to: QUINT_INSTALL_TO },
+      { file: "guidelines/cli.md", from: QUINT_APALACHE_FROM, to: QUINT_APALACHE_TO },
+    ],
+    extraFiles: UPSTREAM_LICENSE,
+  },
+  "quint-modeling": {
+    readmeLine: "quint-modeling: Apache-2.0 の再配布条件として上流の LICENSE を同梱する。",
+    replacements: [],
+    extraFiles: UPSTREAM_LICENSE,
+  },
+  "quint-verification": {
+    readmeLine:
+      "quint-verification: Apache-2.0 の再配布条件として上流の LICENSE を同梱する。Lean、Veil、Apalache をダウンロードする `quint verify` のプローブは、利用者がそのダウンロードに同意するまで実行しない。",
+    replacements: [
+      { file: "SKILL.md", from: QUINT_VEIL_FROM, to: QUINT_VEIL_TO },
+      { file: "SKILL.md", from: QUINT_PROBE_FROM, to: QUINT_PROBE_TO },
+      { file: "references/methods.md", from: QUINT_METHODS_PROBE_FROM, to: QUINT_METHODS_PROBE_TO },
+    ],
+    extraFiles: UPSTREAM_LICENSE,
+  },
+  "property-based-testing": {
+    readmeLine:
+      "property-based-testing: CC BY-SA 4.0 の再配布条件として上流の LICENSE を同梱する。本文は改変しない。",
+    replacements: [],
+    extraFiles: UPSTREAM_LICENSE,
   },
 };
 
