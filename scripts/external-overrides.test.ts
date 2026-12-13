@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { cloneRepo } from "./external";
-import { applyExternalOverrides, EXTERNAL_OVERRIDES, externalOverrideNoticeLines } from "./external-overrides";
+import { applyExternalOverrides, EXTERNAL_OVERRIDES, externalOverrideNoticeLines, externalSkillTarget } from "./external-overrides";
 import { REPO } from "./lib";
 
 const ARCHIFY_ROOT = join(REPO, "skills/external/archify");
@@ -29,6 +29,39 @@ function groupedBodies(replacements: { file: string; text: string }[]): Map<stri
   }
   return new Map([...groups].map(([file, parts]) => [file, parts.join("")]));
 }
+
+describe("Emil skills", () => {
+  const source = "emilkowalski/skills";
+
+  test("both Emil names resolve to the upstream prototype without taking Matt's name", () => {
+    const target = { name: "emil-prototype", path: "skills/prototype" };
+    assert.deepEqual(externalSkillTarget(source, "prototype"), target);
+    assert.deepEqual(externalSkillTarget(source, target.name), target);
+    assert.deepEqual(externalSkillTarget("mattpocock/skills", "prototype"), { name: "prototype" });
+  });
+
+  test("sync keeps the local name, both router references and the upstream license", () => {
+    const repo = mkdtempSync(join(tmpdir(), "emil-skills-"));
+    try {
+      writeFileSync(join(repo, "LICENSE"), "Emil license");
+      const fixtures = [
+        ["emil-prototype", "---\nname: prototype\ndisable-model-invocation: true\n---\n"],
+        ["ask-emil", "**`/prototype`**\n| Options | `/prototype` |"],
+        ["animate", "---\nname: animate\n---\n"],
+      ] as const;
+      for (const [name, body] of fixtures) {
+        const dest = join(repo, name);
+        writeFixture(dest, [{ file: "SKILL.md", body }]);
+        applyExternalOverrides(name, dest, repo, source);
+        applyExternalOverrides(name, dest, repo, source);
+        assert.equal(readFileSync(join(dest, "SKILL.md"), "utf8"), body.replaceAll("prototype", "emil-prototype"));
+        assert.equal(readFileSync(join(dest, "LICENSE"), "utf8"), "Emil license");
+      }
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("external overrides", () => {
   test("archify notice names the opt-in and the update endpoint", () => {

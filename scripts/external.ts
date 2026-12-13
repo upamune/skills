@@ -13,7 +13,7 @@ import { $ } from "bun";
 import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, relative } from "node:path";
-import { applyExternalOverrides, externalOverrideNoticeLines } from "./external-overrides";
+import { applyExternalOverrides, externalOverrideNoticeLines, externalSkillTarget } from "./external-overrides";
 import { writeSkillsMd } from "./gen-skills-md";
 import {
   EXTERNAL_DIR,
@@ -347,6 +347,7 @@ function assertNoConflict(name: string): void {
 // clone 済みの repo から 1 スキルを skills/external/<name>/ にコピーする
 async function copySkill(
   repoDir: string,
+  source: string,
   name: string,
   explicitPath?: string,
 ): Promise<{ path: string; changed: boolean }> {
@@ -360,7 +361,7 @@ async function copySkill(
     const staged = join(stagingParent, name);
     // スキルが repo ルート直下（gist など）の場合に .git を持ち込まないよう除外する
     cpSync(src, staged, { recursive: true, filter: (p) => !SKIP_DIRS.has(basename(p)) });
-    applyExternalOverrides(name, staged, repoDir);
+    applyExternalOverrides(name, staged, repoDir, source);
     rmSync(dest, { recursive: true, force: true });
     cpSync(staged, dest, { recursive: true });
   } finally {
@@ -373,12 +374,12 @@ async function copySkill(
 
 async function vendor(
   name: string,
-  entry: { url: string; ref?: string; path?: string },
+  entry: { source: string; url: string; ref?: string; path?: string },
   opts: { commit?: string } = {},
 ): Promise<{ path: string; commit: string; changed: boolean }> {
   const { dir, commit } = await cloneRepo(entry.url, { ref: entry.ref, commit: opts.commit });
   try {
-    return { ...(await copySkill(dir, name, entry.path)), commit };
+    return { ...(await copySkill(dir, entry.source, name, entry.path)), commit };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -387,7 +388,7 @@ async function vendor(
 type Discovered = { name: string; dir: string; group: string; description: string | null };
 
 // repo 内の配布対象スキルを列挙（deprecated / internal は除外、同名は浅い方を優先）
-async function discoverSkills(repoDir: string): Promise<Discovered[]> {
+async function discoverSkills(repoDir: string, source: string): Promise<Discovered[]> {
   const dirs = findSkillDirs(repoDir).sort((a, b) => a.split("/").length - b.split("/").length || a.localeCompare(b));
   const seen = new Set<string>();
   const result: Discovered[] = [];
@@ -395,7 +396,7 @@ async function discoverSkills(repoDir: string): Promise<Discovered[]> {
     if (/\/(deprecated|\.out-of-scope)\//.test(dir + "/")) continue;
     const fm = await readFrontmatter(dir);
     if (fm.internal) continue;
-    const name = fm.name ?? basename(dir);
+    const { name } = externalSkillTarget(source, fm.name ?? basename(dir));
     if (seen.has(name)) continue;
     seen.add(name);
     const rel = relative(repoDir, dir);
@@ -406,7 +407,7 @@ async function discoverSkills(repoDir: string): Promise<Discovered[]> {
 }
 
 async function chooseSkills(repoDir: string, src: Source, manifest: Manifest): Promise<string[]> {
-  const found = await discoverSkills(repoDir);
+  const found = await discoverSkills(repoDir, src.source);
   if (found.length === 0) throw new Error(`${src.source} に SKILL.md が見つかりません`);
   if (found.length === 1) {
     console.log(`スキルが 1 つだけなので自動選択: ${found[0]!.name}`);
@@ -475,7 +476,7 @@ async function cmdAdd(positional: string[], flags: Flags): Promise<void> {
   const { dir, commit } = await cloneRepo(src.url, { ref });
   try {
     if (flags.list) {
-      const found = await discoverSkills(dir);
+      const found = await discoverSkills(dir, src.source);
       const width = Math.max(0, ...found.map((f) => f.name.length));
       let currentGroup: string | null = null;
       for (const f of found) {
@@ -504,9 +505,10 @@ async function cmdAdd(positional: string[], flags: Flags): Promise<void> {
       }
     }
 
-    for (const name of targets) assertNoConflict(name);
-    for (const name of targets) {
-      const result = await copySkill(dir, name, explicitPath);
+    const resolved = targets.map((name) => externalSkillTarget(src.source, name));
+    for (const { name } of resolved) assertNoConflict(name);
+    for (const { name, path } of resolved) {
+      const result = await copySkill(dir, src.source, name, explicitPath ?? path);
       manifest.skills[name] = {
         source: src.source,
         url: src.url,

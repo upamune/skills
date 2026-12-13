@@ -254,7 +254,27 @@ const CRITIQUE_SAVE_TO = `2. **Pass the structured metadata** through \`IMPECCAB
      "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file>
    \`\`\``;
 
+const EMIL_SOURCE = "emilkowalski/skills";
+
+export function externalSkillTarget(source: string, name: string): { name: string; path?: string } {
+  if (source === EMIL_SOURCE && (name === "prototype" || name === "emil-prototype")) {
+    return { name: "emil-prototype", path: "skills/prototype" };
+  }
+  return { name };
+}
+
 export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
+  "emil-prototype": {
+    readmeLine: "emilkowalski/skills の各スキルに上流の LICENSE を同梱する。Matt 版の `prototype` と区別するため、Emil 版は `emil-prototype` として配布する。",
+    replacements: [{ file: "SKILL.md", from: "\nname: prototype\n", to: "\nname: emil-prototype\n" }],
+  },
+  "ask-emil": {
+    readmeLine: "ask-emil からは `/emil-prototype` を案内する。",
+    replacements: [
+      { file: "SKILL.md", from: "**`/prototype`**", to: "**`/emil-prototype`**" },
+      { file: "SKILL.md", from: "| `/prototype` |", to: "| `/emil-prototype` |" },
+    ],
+  },
   impeccable: {
     readmeLine:
       "impeccable: Apache-2.0 の再配布条件として、上流リポジトリ直下の LICENSE と NOTICE.md をスキルディレクトリへ同梱する。同梱の modern-screenshot 4.7.0 にはその版の MIT LICENSE を添える。Windows ランチャーは作業ディレクトリと相対パスを検索せず、curl と certutil は %SystemRoot%\\System32 の絶対パスだけを使う。名前付きサブエージェントが未登録のときは reference/degraded/ に分岐する。audit と critique の保存は IMPECCABLE_NO_TELEMETRY=1 を付けてローカルだけにし、アカウントへの同期は利用者が明示したときだけ行う。add / sync がコピー直後に再適用する。スキル側に LICENSE または NOTICE.md があれば上流のスキル同梱分を優先する。",
@@ -398,11 +418,12 @@ function replaceOnce(source: string, from: string, to: string, file: string): st
 // 検証が全部通ってから書く。途中のファイルだけパッチ済みにはしない。
 // 同一ファイルの複数アンカーは、直前までの置換結果に次のアンカーを当てる。
 // extraFiles と同梱ファイルの照合は、書き込みの前に全部確認する。
-export function applyExternalOverrides(name: string, dest: string, repoDir?: string): void {
+export function applyExternalOverrides(name: string, dest: string, repoDir?: string, source?: string): void {
   const spec = EXTERNAL_OVERRIDES[name];
-  if (!spec) return;
+  const extraFiles = source === EMIL_SOURCE ? [{ fromRepo: "LICENSE", to: "LICENSE" }] : spec?.extraFiles;
+  if (!spec && !extraFiles) return;
   const pending = new Map<string, { original: string; next: string }>();
-  for (const replacement of spec.replacements) {
+  for (const replacement of spec?.replacements ?? []) {
     const file = join(dest, replacement.file);
     let state = pending.get(file);
     if (!state) {
@@ -419,9 +440,9 @@ export function applyExternalOverrides(name: string, dest: string, repoDir?: str
     state.next = replaceOnce(state.next, replacement.from, replacement.to, replacement.file);
   }
   const pendingCopies: { src: string; target: string }[] = [];
-  if (spec.extraFiles && spec.extraFiles.length > 0) {
+  if (extraFiles?.length) {
     if (!repoDir) throw new Error(`local override の同梱には上流リポジトリが必要です: ${name}`);
-    for (const extra of spec.extraFiles) {
+    for (const extra of extraFiles) {
       const src = join(repoDir, extra.fromRepo);
       if (!existsSync(src)) throw new Error(`local override の同梱元がありません: ${extra.fromRepo}`);
       const target = join(dest, extra.to);
@@ -429,7 +450,7 @@ export function applyExternalOverrides(name: string, dest: string, repoDir?: str
     }
   }
   const pendingWrites: { file: string; contents: string }[] = [];
-  for (const written of spec.writtenFiles ?? []) {
+  for (const written of spec?.writtenFiles ?? []) {
     if (written.whenSha256) {
       const hashed = join(dest, written.whenSha256.file);
       let digest: string;

@@ -5,22 +5,36 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/animate",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:33.014Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.625Z"
+    },
+    "animate-expo": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/animate-expo",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.629Z"
+    },
+    "animation-performance": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/animation-performance",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.632Z"
     },
     "animation-vocabulary": {
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/animation-vocabulary",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:33.143Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.636Z"
     },
     "apple-design": {
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/apple-design",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:33.267Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.639Z"
     },
     "archify": {
       "source": "tt-a1i/archify",
@@ -42,6 +56,20 @@
       "path": "pstack/skills/arena",
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-20T17:20:49.125Z"
+    },
+    "ask-emil": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/ask-emil",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.643Z"
+    },
+    "ask-sonner": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/ask-sonner",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.646Z"
     },
     "automate-me": {
       "source": "cursor/plugins",
@@ -69,7 +97,7 @@
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/break-ui",
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
-      "updatedAt": "2026-12-12T00:59:29.281Z"
+      "updatedAt": "2026-12-13T06:49:11.651Z"
     },
     "bro": {
       "source": "cursor/plugins",
@@ -77,6 +105,13 @@
       "path": "pstack/skills/bro",
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-05T13:40:59.809Z"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/choreograph",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.654Z"
     },
     "claude-handoff": {
       "source": "mattpocock/skills",
@@ -160,8 +195,15 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/emil-design-eng",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:41.131Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.657Z"
+    },
+    "emil-prototype": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/prototype",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.685Z"
     },
     "figure-it-out": {
       "source": "cursor/plugins",
@@ -174,8 +216,8 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/find-animation-opportunities",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:41.703Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.661Z"
     },
     "first-reader": {
       "source": "Shubhamsaboo/awesome-llm-apps",
@@ -189,7 +231,14 @@
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/fix-layout-shift",
       "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
-      "updatedAt": "2026-12-12T00:59:29.285Z"
+      "updatedAt": "2026-12-13T06:49:11.666Z"
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/gestures",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.668Z"
     },
     "get-pr-comments": {
       "source": "cursor/plugins",
@@ -251,8 +300,8 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/improve-animations",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:44.795Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.672Z"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -275,6 +324,13 @@
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-05T13:42:59.016Z"
     },
+    "interrupt-ui": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/interrupt-ui",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.675Z"
+    },
     "japanese-tech-writing": {
       "source": "gist:k16shikano/fd287c3133457c4fd8f5601d34aa817d",
       "url": "https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git",
@@ -295,6 +351,13 @@
       "path": "pstack/skills/ketchup-video",
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-05T13:43:10.123Z"
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/learn-taste",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.677Z"
     },
     "loop-me": {
       "source": "mattpocock/skills",
@@ -338,6 +401,13 @@
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-08-30T07:10:22.011Z"
     },
+    "mobile-native": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/mobile-native",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.680Z"
+    },
     "new-branch-and-pr": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
@@ -356,8 +426,8 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/pick-ui-library",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:19:50.014Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.684Z"
     },
     "poteto-help": {
       "source": "cursor/plugins",
@@ -569,6 +639,13 @@
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-11-17T17:18:47.550Z"
     },
+    "remove-animations": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/remove-animations",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.688Z"
+    },
     "research": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
@@ -587,8 +664,8 @@
       "source": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills.git",
       "path": "skills/review-animations",
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "updatedAt": "2026-11-14T17:20:03.271Z"
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.690Z"
     },
     "setup-pstack": {
       "source": "cursor/plugins",
@@ -716,6 +793,13 @@
       "path": "cursor-team-kit/skills/workflow-from-chats",
       "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
       "updatedAt": "2026-08-30T07:10:22.058Z"
+    },
+    "write-swift": {
+      "source": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "path": "skills/write-swift",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+      "updatedAt": "2026-12-13T06:49:11.693Z"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",
