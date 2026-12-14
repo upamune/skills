@@ -707,17 +707,23 @@ describe("impeccable legal files", () => {
       }
       for (const name of ["audit.md", "audit.native.md"]) {
         const audit = readFileSync(join(skill, "reference", name), "utf8");
-        assert.match(audit, /IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_REPORT_META=/);
-        assert.doesNotMatch(audit, /(?<!IMPECCABLE_NO_TELEMETRY=1 )IMPECCABLE_REPORT_META=/);
-        assert.match(audit, /audit-storage write/);
+        assert.match(audit, /IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>\/scripts\/impeccable" audit-storage write/);
+        assert.doesNotMatch(
+          audit,
+          /(?<!IMPECCABLE_NO_TELEMETRY=1 )"<skill-base-dir>\/scripts\/impeccable" audit-storage write/,
+        );
+        assert.match(audit, /--meta <meta-file>/);
         assert.match(audit, /does not upload it/);
       }
       const webAudit = readFileSync(join(skill, "reference/audit.md"), "utf8");
       assert.match(webAudit, /"title":"<page title, or empty>"/);
       assert.match(webAudit, /prints no sync line/);
       const critique = readFileSync(join(skill, "reference/critique.md"), "utf8");
-      assert.match(critique, /IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_CRITIQUE_META=/);
-      assert.doesNotMatch(critique, /(?<!IMPECCABLE_NO_TELEMETRY=1 )IMPECCABLE_CRITIQUE_META=/);
+      assert.match(critique, /IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>\/scripts\/impeccable" critique-storage write/);
+      assert.doesNotMatch(
+        critique,
+        /(?<!IMPECCABLE_NO_TELEMETRY=1 )"<skill-base-dir>\/scripts\/impeccable" critique-storage write/,
+      );
       assert.match(critique, /"title":"<page title, or empty>"/);
       assert.match(critique, /"url":"<http\(s\) URL you viewed, or empty>"/);
       assert.match(critique, /"pr":"<PR number checked out, or empty>"/);

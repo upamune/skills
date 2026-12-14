@@ -128,7 +128,7 @@ rem where also lists npm's extensionless POSIX shim, which cmd cannot run:
 rem take the first match with a runnable extension.
 rem Loop letters c and k are not path modifiers, so %%~xc reads as the
 rem extension of c and never as a loop variable followed by text.
-for /f "delims=" %%c in ('where impeccable 2^>nul') do if not defined path_bin for %%k in (.exe .com .cmd .bat) do if /I "%%~xc"=="%%k" set "path_bin=%%c"`);
+for /f "delims=" %%c in ('where $PATH:impeccable 2^>nul') do if not defined path_bin for %%k in (.exe .com .cmd .bat) do if /I "%%~xc"=="%%k" set "path_bin=%%c"`);
 
 const CMD_PATH_TO = crlf(`set "path_bin="
 rem upamune/skills local override: where.exe searches the working directory
@@ -189,7 +189,7 @@ exit /b 0
 rem Sets probe_ok=1 when %1 answers the engine handshake. It prints
 rem "impeccable-engine <version>" and exits 0, and probe_version to that`);
 
-const CMD_CURL_FROM = crlf(`where curl.exe >nul 2>nul
+const CMD_CURL_FROM = crlf(`where $PATH:curl.exe >nul 2>nul
 if errorlevel 1 goto curl_missing`);
 
 const CMD_CURL_TO = crlf(`rem upamune/skills local override: an unqualified curl.exe runs from the working directory first.
@@ -214,44 +214,56 @@ const UNREGISTERED_ROLE_FROM = "This harness has no subagent capability, so you 
 const UNREGISTERED_ROLE_TO =
   "upamune/skills local override: this copy does not register the named subagents. You are running this role inline because the harness has no subagent capability, or the named agent is not registered.";
 
-const AUDIT_NATIVE_SAVE_FROM = `then run the write command with the scores as metadata and delete the temp file:
+const AUDIT_NATIVE_SAVE_FROM = `Then run the write command and delete both temp files:
+
+\`\`\`json
+{"target":"<user phrasing, or .>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+\`\`\`
 
 \`\`\`bash
-IMPECCABLE_REPORT_META='{"target":"<user phrasing, or .>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-  "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file>
+"<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
 \`\`\``;
 
-const AUDIT_NATIVE_SAVE_TO = `then run the write command with the scores as metadata and delete the temp file. upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account.
+const AUDIT_NATIVE_SAVE_TO = `upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account. Run the write command and delete both temp files:
+
+\`\`\`json
+{"target":"<user phrasing, or .>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+\`\`\`
 
 \`\`\`bash
-IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_REPORT_META='{"target":"<user phrasing, or .>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-  "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file>
+IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
 \`\`\``;
 
-const AUDIT_SAVE_FROM = `then run the write command with the scores as metadata and delete the temp file:
+const AUDIT_SAVE_FROM = `Run the write command and delete both temp files:
+
+\`\`\`json
+{"target":"<user phrasing, or .>","title":"<page title, or empty>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+\`\`\`
 
 \`\`\`bash
-IMPECCABLE_REPORT_META='{"target":"<user phrasing, or .>","title":"<page title, or empty>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-  "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file>
+"<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
 \`\`\``;
 
-const AUDIT_SAVE_TO = `then run the write command with the scores as metadata and delete the temp file. upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account. With that variable set, the helper prints no sync line; do not invent one or follow a remote URL from it.
+const AUDIT_SAVE_TO = `upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account. With that variable set, the helper prints no sync line; do not invent one or follow a remote URL from it. Run the write command and delete both temp files:
+
+\`\`\`json
+{"target":"<user phrasing, or .>","title":"<page title, or empty>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+\`\`\`
 
 \`\`\`bash
-IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_REPORT_META='{"target":"<user phrasing, or .>","title":"<page title, or empty>","total_score":<n>,"max_score":20,"p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-  "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file>
+IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
 \`\`\``;
 
-const CRITIQUE_SAVE_FROM = `2. **Pass the structured metadata** through \`IMPECCABLE_CRITIQUE_META\` (JSON), then run the write command:
-   \`\`\`bash
-   IMPECCABLE_CRITIQUE_META='{"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-     "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file>
+const CRITIQUE_SAVE_FROM = `2. Write the metadata JSON below to a second temp file with your file tool (with shell only, use a quoted heredoc; never put page text in a shell command), then run the write command:
+   \`\`\`
+   {"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+   "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file> --meta <meta-file>
    \`\`\``;
 
-const CRITIQUE_SAVE_TO = `2. **Pass the structured metadata** through \`IMPECCABLE_CRITIQUE_META\` (JSON), then run the write command. upamune/skills local override: this copy saves the critique locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the critique to their Impeccable account. With that variable set, the helper prints no sync line; that silence means the local file is the result. Do not invent a sync line or follow a remote URL from it.
-   \`\`\`bash
-   IMPECCABLE_NO_TELEMETRY=1 IMPECCABLE_CRITIQUE_META='{"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}' \\
-     "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file>
+const CRITIQUE_SAVE_TO = `2. Write the metadata JSON below to a second temp file with your file tool (with shell only, use a quoted heredoc; never put page text in a shell command), then run the write command. upamune/skills local override: this copy saves the critique locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the critique to their Impeccable account. With that variable set, the helper prints no sync line; that silence means the local file is the result. Do not invent a sync line or follow a remote URL from it.
+   \`\`\`
+   {"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
+   IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file> --meta <meta-file>
    \`\`\``;
 
 const QUINT_INSTALL_FROM = ["## Installation", "", "```bash", "npm i @informalsystems/quint -g", "```"].join("\n");
@@ -410,18 +422,18 @@ export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
       { file: "scripts/impeccable.cmd", from: CMD_HASH_FROM, to: CMD_HASH_TO },
       {
         file: "reference/new-work.md",
-        from: "Then spawn the shipped finish reviewer, `impeccable-finish-reviewer`",
-        to: "Then spawn the shipped finish reviewer when `impeccable-finish-reviewer` is registered, `impeccable-finish-reviewer`",
+        from: "Spawn `impeccable-finish-reviewer` (`impeccable_finish_reviewer` in Codex",
+        to: "Spawn the finish reviewer when `impeccable-finish-reviewer` is registered (`impeccable_finish_reviewer` in Codex",
       },
       {
         file: "reference/new-work.md",
-        from: "Only a harness with no subagent capability at all substitutes a fresh in-thread pass after stepping fully out of the build context, run from [degraded/finish-reviewer.md](degraded/finish-reviewer.md), and a substituted or failed-and-replaced review is disclosed in one line at finish, never silently.",
-        to: "upamune/skills local override: this copy does not register the named subagents. When the harness has no subagent capability, or `impeccable-finish-reviewer` is not registered, substitute a fresh in-thread pass after stepping fully out of the build context, run from [degraded/finish-reviewer.md](degraded/finish-reviewer.md), and disclose a substituted or failed-and-replaced review in one line at finish, never silently.",
+        from: "Only harnesses without subagents run [degraded/finish-reviewer.md](degraded/finish-reviewer.md) inline after leaving build context, disclosed in one line.",
+        to: "upamune/skills local override: this copy does not register the named subagents. When the harness has no subagent capability, or `impeccable-finish-reviewer` is not registered, run [degraded/finish-reviewer.md](degraded/finish-reviewer.md) inline after leaving the build context, and disclose the substitution in one line.",
       },
       {
         file: "reference/new-work.md",
-        from: "Without subagents, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md) before writing.",
-        to: "upamune/skills local override: without subagents, or when `impeccable-documenter` is not registered, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md) before writing.",
+        from: "Without subagents, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md).",
+        to: "upamune/skills local override: without subagents, or when `impeccable-documenter` is not registered, load [degraded/documenter.md](degraded/documenter.md) and [document.md](document.md).",
       },
       {
         file: "reference/animate.md",
@@ -435,8 +447,8 @@ export const EXTERNAL_OVERRIDES: Record<string, OverrideSpec> = {
       },
       {
         file: "reference/new-work-comp.md",
-        from: 'With parallel subagents, spawn the shipped asset producer (`impeccable-asset-producer`; `impeccable_asset_producer` in codex; `/impeccable-asset-producer` in Cursor; on GitHub Copilot say "Use the impeccable-asset-producer agent") with the spec path and let it produce them all; without subagents, produce them here.',
-        to: 'upamune/skills local override: with parallel subagents, spawn the shipped asset producer when `impeccable-asset-producer` is registered (`impeccable-asset-producer`; `impeccable_asset_producer` in codex; `/impeccable-asset-producer` in Cursor; on GitHub Copilot say "Use the impeccable-asset-producer agent") with the spec path and let it produce them all; without subagents, or when that agent is not registered, produce them here.',
+        from: 'With parallel subagents, spawn the shipped asset producer (`impeccable-asset-producer`; `impeccable_asset_producer` in codex; `/impeccable-asset-producer` in Grok Build; on GitHub Copilot say "Use the impeccable-asset-producer agent") with the spec path and let it produce them all; without subagents, produce them here.',
+        to: 'upamune/skills local override: with parallel subagents, spawn the shipped asset producer when `impeccable-asset-producer` is registered (`impeccable-asset-producer`; `impeccable_asset_producer` in codex; `/impeccable-asset-producer` in Grok Build; on GitHub Copilot say "Use the impeccable-asset-producer agent") with the spec path and let it produce them all; without subagents, or when that agent is not registered, produce them here.',
       },
       { file: "reference/degraded/asset-producer.md", from: UNREGISTERED_ROLE_FROM, to: UNREGISTERED_ROLE_TO },
       { file: "reference/degraded/documenter.md", from: UNREGISTERED_ROLE_FROM, to: UNREGISTERED_ROLE_TO },
