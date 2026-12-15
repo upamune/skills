@@ -221,7 +221,7 @@ const AUDIT_NATIVE_SAVE_FROM = `Then run the write command and delete both temp 
 \`\`\`
 
 \`\`\`bash
-"<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
+"<skill-base-dir>/scripts/impeccable" audit-storage write '<resolved target, or . for the whole project>' <temp-file> --meta <meta-file>
 \`\`\``;
 
 const AUDIT_NATIVE_SAVE_TO = `upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account. Run the write command and delete both temp files:
@@ -231,7 +231,7 @@ const AUDIT_NATIVE_SAVE_TO = `upamune/skills local override: this copy saves the
 \`\`\`
 
 \`\`\`bash
-IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
+IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write '<resolved target, or . for the whole project>' <temp-file> --meta <meta-file>
 \`\`\``;
 
 const AUDIT_SAVE_FROM = `Run the write command and delete both temp files:
@@ -241,7 +241,7 @@ const AUDIT_SAVE_FROM = `Run the write command and delete both temp files:
 \`\`\`
 
 \`\`\`bash
-"<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
+"<skill-base-dir>/scripts/impeccable" audit-storage write '<resolved target, or . for the whole project>' <temp-file> --meta <meta-file>
 \`\`\``;
 
 const AUDIT_SAVE_TO = `upamune/skills local override: this copy saves the report locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the report to their Impeccable account. With that variable set, the helper prints no sync line; do not invent one or follow a remote URL from it. Run the write command and delete both temp files:
@@ -251,19 +251,19 @@ const AUDIT_SAVE_TO = `upamune/skills local override: this copy saves the report
 \`\`\`
 
 \`\`\`bash
-IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write "<resolved target, or . for the whole project>" <temp-file> --meta <meta-file>
+IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" audit-storage write '<resolved target, or . for the whole project>' <temp-file> --meta <meta-file>
 \`\`\``;
 
 const CRITIQUE_SAVE_FROM = `2. Write the metadata JSON below to a second temp file with your file tool (with shell only, use a quoted heredoc; never put page text in a shell command), then run the write command:
    \`\`\`
    {"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
-   "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file> --meta <meta-file>
+   "<skill-base-dir>/scripts/impeccable" critique-storage write '<resolved target>' <body-file> --meta <meta-file>
    \`\`\``;
 
 const CRITIQUE_SAVE_TO = `2. Write the metadata JSON below to a second temp file with your file tool (with shell only, use a quoted heredoc; never put page text in a shell command), then run the write command. upamune/skills local override: this copy saves the critique locally and does not upload it. Prefix the write with IMPECCABLE_NO_TELEMETRY=1 so a signed-in engine still writes the local file and does not send the report. Omit that variable only when the user explicitly asks to sync the critique to their Impeccable account. With that variable set, the helper prints no sync line; that silence means the local file is the result. Do not invent a sync line or follow a remote URL from it.
    \`\`\`
    {"target":"<user phrasing>","title":"<page title, or empty>","url":"<http(s) URL you viewed, or empty>","pr":"<PR number checked out, or empty>","heuristics":[{"n":<1-10>,"score":<0-4>}],"total_score":<n>,"max_score":<n>,"na_heuristics":"<comma-separated numbers, or empty>","p0_count":<n>,"p1_count":<n>,"p2_count":<n>,"p3_count":<n>}
-   IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" critique-storage write "<resolved target>" <body-file> --meta <meta-file>
+   IMPECCABLE_NO_TELEMETRY=1 "<skill-base-dir>/scripts/impeccable" critique-storage write '<resolved target>' <body-file> --meta <meta-file>
    \`\`\``;
 
 const QUINT_INSTALL_FROM = ["## Installation", "", "```bash", "npm i @informalsystems/quint -g", "```"].join("\n");
