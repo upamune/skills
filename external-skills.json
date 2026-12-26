@@ -237,7 +237,7 @@
       "source": "Shubhamsaboo/awesome-llm-apps",
       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps.git",
       "path": "agent_skills/first-reader",
-      "commit": "4e7cb56c5d241f000c744a4cbb7246666c8b5f09",
+      "commit": "0a4ec06c4f4ce783cc14aca4ebb635b9fb96f1bc",
       "updatedAt": "2026-12-13T17:22:56.630Z"
     },
     "fix-layout-shift": {
@@ -300,7 +300,7 @@
       "source": "pbakaus/impeccable",
       "url": "https://github.com/pbakaus/impeccable.git",
       "path": "plugin/skills/impeccable",
-      "commit": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+      "commit": "a80f04681feabc9dc5da8b0658a6abe35dc14d3d",
       "updatedAt": "2026-12-25T17:27:01.955Z"
     },
     "implement": {
