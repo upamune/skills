@@ -54,14 +54,14 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/architect",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:37.452Z"
     },
     "arena": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/arena",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-20T17:20:49.125Z"
     },
     "ask-emil": {
@@ -82,21 +82,21 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/automate-me",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:37.843Z"
     },
     "benchmark-checklist": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/benchmark-checklist",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:38.041Z"
     },
     "blast-radius": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/blast-radius",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-15T17:18:45.378Z"
     },
     "break-ui": {
@@ -110,7 +110,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/bro",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:40:59.809Z"
     },
     "choreograph": {
@@ -124,21 +124,21 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/in-progress/claude-handoff",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.839Z"
     },
     "code-review": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/code-review",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-12-14T17:27:49.963Z"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/codebase-design",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-10-29T17:22:37.297Z"
     },
     "cognitive-rhythm-writing": {
@@ -152,35 +152,35 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/correct",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:41:58.564Z"
     },
     "create-formal-verification-skill": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/create-formal-verification-skill",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-10-30T06:28:46.178Z"
     },
     "create-verification-skill": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/create-verification-skill",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:42:13.545Z"
     },
     "deslop": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/deslop",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:21.977Z"
     },
     "diagnosing-bugs": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/diagnosing-bugs",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.805Z"
     },
     "differential-review": {
@@ -194,7 +194,7 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/domain-modeling",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-12-25T17:26:54.472Z"
     },
     "eli5": {
@@ -223,7 +223,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/figure-it-out",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:39.406Z"
     },
     "find-animation-opportunities": {
@@ -237,8 +237,8 @@
       "source": "Shubhamsaboo/awesome-llm-apps",
       "url": "https://github.com/Shubhamsaboo/awesome-llm-apps.git",
       "path": "agent_skills/first-reader",
-      "commit": "76363247e13628b41ef4e348cdab52ccdbc1177b",
-      "updatedAt": "2026-12-13T17:22:56.630Z"
+      "commit": "b841b09c0a22de02ddccf9cd35ecfaf78eb26a8e",
+      "updatedAt": "2026-12-28T17:21:26.709Z"
     },
     "fix-layout-shift": {
       "source": "emilkowalski/skills",
@@ -258,35 +258,35 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/get-pr-comments",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.023Z"
     },
     "grill-me": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/productivity/grill-me",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.848Z"
     },
     "grill-with-docs": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/grill-with-docs",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.813Z"
     },
     "handoff": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/productivity/handoff",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-12-13T17:22:57.898Z"
     },
     "how": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/how",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-15T17:18:50.345Z"
     },
     "i-have-adhd": {
@@ -300,15 +300,15 @@
       "source": "pbakaus/impeccable",
       "url": "https://github.com/pbakaus/impeccable.git",
       "path": "plugin/skills/impeccable",
-      "commit": "6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a",
+      "commit": "4216d6b1d942f86182a098b63badabaff4019138",
       "updatedAt": "2026-12-25T17:27:01.955Z"
     },
     "implement": {
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/implement",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
-      "updatedAt": "2026-12-15T17:24:52.777Z"
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "updatedAt": "2026-12-28T17:21:30.217Z"
     },
     "improve-animations": {
       "source": "emilkowalski/skills",
@@ -321,21 +321,21 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/improve-codebase-architecture",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
-      "updatedAt": "2026-12-14T17:27:57.298Z"
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "updatedAt": "2026-12-28T17:21:30.401Z"
     },
     "in-your-own-words": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/in-your-own-words",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:42:49.081Z"
     },
     "interrogate": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/interrogate",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:42:59.016Z"
     },
     "interrupt-ui": {
@@ -356,14 +356,14 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/ketchup",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:43:04.592Z"
     },
     "ketchup-video": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/ketchup-video",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:43:10.123Z"
     },
     "learn-taste": {
@@ -377,42 +377,42 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/in-progress/loop-me",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.844Z"
     },
     "loop-on-ci": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/loop-on-ci",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:21.965Z"
     },
     "maintain-formal-verification-skill": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/maintain-formal-verification-skill",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:43:14.109Z"
     },
     "maintain-verification-skill": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/maintain-verification-skill",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:43:29.175Z"
     },
     "make-bot-ui": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/make-bot-ui",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:43:44.216Z"
     },
     "make-pr-easy-to-review": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/make-pr-easy-to-review",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.011Z"
     },
     "mobile-native": {
@@ -433,7 +433,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/new-branch-and-pr",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:21.989Z"
     },
     "no-comments": {
@@ -454,189 +454,189 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/poteto-help",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-12-13T17:23:07.885Z"
     },
     "poteto-mode": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/poteto-mode",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-12-13T17:23:08.511Z"
     },
     "pr-review-canvas": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/pr-review-canvas",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:11:45.400Z"
     },
     "principle-attack-the-premise": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-attack-the-premise",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:42.718Z"
     },
     "principle-boundary-discipline": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-boundary-discipline",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:42.909Z"
     },
     "principle-build-the-lever": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-build-the-lever",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:43.104Z"
     },
     "principle-encode-lessons-in-structure": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-encode-lessons-in-structure",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:52:52.103Z"
     },
     "principle-exhaust-the-design-space": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-exhaust-the-design-space",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:52:57.643Z"
     },
     "principle-experience-first": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-experience-first",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:53:06.527Z"
     },
     "principle-explain-the-number": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-explain-the-number",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:43.868Z"
     },
     "principle-fix-root-causes": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-fix-root-causes",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:44.063Z"
     },
     "principle-foundational-thinking": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-foundational-thinking",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:44.256Z"
     },
     "principle-guard-the-context-window": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-guard-the-context-window",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:48:28.830Z"
     },
     "principle-laziness-protocol": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-laziness-protocol",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:48:36.939Z"
     },
     "principle-make-operations-idempotent": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-make-operations-idempotent",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:44.829Z"
     },
     "principle-migrate-callers-then-delete-legacy-apis": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:49:07.181Z"
     },
     "principle-minimize-reader-load": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-minimize-reader-load",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:45.213Z"
     },
     "principle-model-the-domain": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-model-the-domain",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:45.405Z"
     },
     "principle-never-block-on-the-human": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-never-block-on-the-human",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:49:36.886Z"
     },
     "principle-outcome-oriented-execution": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-outcome-oriented-execution",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:49:43.040Z"
     },
     "principle-prove-it-works": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-prove-it-works",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:45.988Z"
     },
     "principle-redesign-from-first-principles": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-redesign-from-first-principles",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:49:55.100Z"
     },
     "principle-separate-before-serializing-shared-state": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-separate-before-serializing-shared-state",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:46.373Z"
     },
     "principle-sequence-verifiable-units": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-sequence-verifiable-units",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:46.566Z"
     },
     "principle-subtract-before-you-add": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-subtract-before-you-add",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:50:35.031Z"
     },
     "principle-test-behavior-not-implementation": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-test-behavior-not-implementation",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:46.959Z"
     },
     "principle-type-system-discipline": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/principle-type-system-discipline",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:47.157Z"
     },
     "property-based-testing": {
@@ -650,7 +650,7 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/prototype",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-12-13T17:23:24.586Z"
     },
     "quint-execute-spec": {
@@ -685,14 +685,14 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/recall",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:47.352Z"
     },
     "reflect": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/reflect",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:47.550Z"
     },
     "remove-animations": {
@@ -706,14 +706,14 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/engineering/research",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-10-29T17:22:39.515Z"
     },
     "review-and-ship": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/review-and-ship",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.000Z"
     },
     "review-animations": {
@@ -727,7 +727,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/setup-pstack",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-20T17:21:11.111Z"
     },
     "sharp-edges": {
@@ -741,7 +741,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/sharpen",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-15T17:19:04.849Z"
     },
     "show-me": {
@@ -756,7 +756,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/show-me-your-work",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:48.324Z"
     },
     "simplify": {
@@ -784,7 +784,7 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/statechart",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-12-13T17:23:35.728Z"
     },
     "supply-chain-risk-auditor": {
@@ -798,77 +798,77 @@
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/swarm",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:48.807Z"
     },
     "tdd": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/tdd",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:51:59.538Z"
     },
     "teach": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/teach",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-15T17:19:06.481Z"
     },
     "technical-writing": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/technical-writing",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:49.394Z"
     },
     "thermo-nuclear-code-quality-review": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/thermo-nuclear-code-quality-review",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:12:32.225Z"
     },
     "typescript-best-practices": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/typescript-best-practices",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-05T13:52:23.852Z"
     },
     "unslop": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/unslop",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-17T17:18:49.969Z"
     },
     "weekly-review": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/weekly-review",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.035Z"
     },
     "what-did-i-get-done": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/what-did-i-get-done",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.046Z"
     },
     "why": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "pstack/skills/why",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-11-15T17:19:08.722Z"
     },
     "workflow-from-chats": {
       "source": "cursor/plugins",
       "url": "https://github.com/cursor/plugins.git",
       "path": "cursor-team-kit/skills/workflow-from-chats",
-      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "commit": "515153c48278e228906827ef27ff4b20584603b8",
       "updatedAt": "2026-08-30T07:10:22.058Z"
     },
     "write-swift": {
@@ -882,7 +882,7 @@
       "source": "mattpocock/skills",
       "url": "https://github.com/mattpocock/skills.git",
       "path": "skills/productivity/writing-for-agents",
-      "commit": "c00d7366b32ef2322bdf338c32962d7599c189d9",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "updatedAt": "2026-08-23T10:02:54.863Z"
     },
     "writing-lean-proofs": {
